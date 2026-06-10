@@ -28,19 +28,13 @@
 namespace AIRTSP {
 
   // ////////////////////////////////////////////////////////////////////
-  AIRTSP_Service::AIRTSP_Service() : _airtspServiceContext (NULL) {
-    assert (false);
-  }
-
-  // ////////////////////////////////////////////////////////////////////
-  AIRTSP_Service::AIRTSP_Service (const AIRTSP_Service& iService)
-    : _airtspServiceContext (NULL) {
+  AIRTSP_Service::AIRTSP_Service() : _airtspServiceContext (nullptr) {
     assert (false);
   }
 
   // ////////////////////////////////////////////////////////////////////
   AIRTSP_Service::AIRTSP_Service (const stdair::BasLogParams& iLogParams) 
-    : _airtspServiceContext (NULL) {
+    : _airtspServiceContext (nullptr) {
     
     // Initialise the STDAIR service handler
     stdair::STDAIR_ServicePtr_T lSTDAIR_Service_ptr =
@@ -61,7 +55,7 @@ namespace AIRTSP {
   // ////////////////////////////////////////////////////////////////////
   AIRTSP_Service::AIRTSP_Service (const stdair::BasLogParams& iLogParams,
                                       const stdair::BasDBParams& iDBParams) 
-    : _airtspServiceContext (NULL) {
+    : _airtspServiceContext (nullptr) {
     
     // Initialise the STDAIR service handler
     stdair::STDAIR_ServicePtr_T lSTDAIR_Service_ptr =
@@ -82,7 +76,7 @@ namespace AIRTSP {
   // ////////////////////////////////////////////////////////////////////
   AIRTSP_Service::
   AIRTSP_Service (stdair::STDAIR_ServicePtr_T ioSTDAIRServicePtr)
-    : _airtspServiceContext (NULL) {
+    : _airtspServiceContext (nullptr) {
 
     // Initialise the service context
     initServiceContext();
@@ -104,17 +98,18 @@ namespace AIRTSP {
 
   // ////////////////////////////////////////////////////////////////////
   void AIRTSP_Service::finalise() {
-    assert (_airtspServiceContext != NULL);
+    assert (_airtspServiceContext != nullptr);
     // Reset the (Boost.)Smart pointer pointing on the STDAIR_Service object.
     _airtspServiceContext->reset();
+
+    // Release the service context
+    _airtspServiceContext.reset();
   }
 
   // //////////////////////////////////////////////////////////////////////
   void AIRTSP_Service::initServiceContext() {
     // Initialise the service context
-    AIRTSP_ServiceContext& lAIRTSP_ServiceContext = 
-      FacAIRTSPServiceContext::instance().create();
-    _airtspServiceContext = &lAIRTSP_ServiceContext;
+    _airtspServiceContext.reset (new AIRTSP_ServiceContext());
   }
 
   // ////////////////////////////////////////////////////////////////////
@@ -123,7 +118,7 @@ namespace AIRTSP {
                     const bool iOwnStdairService) {
 
     // Retrieve the Airtsp service context
-    assert (_airtspServiceContext != NULL);
+    assert (_airtspServiceContext != nullptr);
     AIRTSP_ServiceContext& lAIRTSP_ServiceContext =
       *_airtspServiceContext;
 
@@ -178,7 +173,7 @@ namespace AIRTSP {
   parseAndLoad (const stdair::ScheduleFilePath& iScheduleInputFilePath) {
     
     // Retrieve the BOM tree root
-    assert (_airtspServiceContext != NULL);
+    assert (_airtspServiceContext != nullptr);
     AIRTSP_ServiceContext& lAIRTSP_ServiceContext =
       *_airtspServiceContext; 
     const bool doesOwnStdairService =
@@ -234,7 +229,7 @@ namespace AIRTSP {
     parseAndLoad (iScheduleInputFilePath);
 
     // Retrieve the BOM tree root
-    assert (_airtspServiceContext != NULL);
+    assert (_airtspServiceContext != nullptr);
     AIRTSP_ServiceContext& lAIRTSP_ServiceContext =
       *_airtspServiceContext; 
     const bool doesOwnStdairService =
@@ -287,11 +282,11 @@ namespace AIRTSP {
   void AIRTSP_Service::buildSampleBom() {
 
     // Retrieve the Airtsp service context
-    if (_airtspServiceContext == NULL) {
+    if (_airtspServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The Airtsp service has "
                                                     "not been initialised");
     }
-    assert (_airtspServiceContext != NULL);
+    assert (_airtspServiceContext != nullptr);
 
     // Retrieve the Airtsp service context and whether it owns the Stdair
     // service
@@ -344,11 +339,11 @@ namespace AIRTSP {
   void AIRTSP_Service::clonePersistentBom () { 
 
     // Retrieve the Airtsp service context
-    if (_airtspServiceContext == NULL) {
+    if (_airtspServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The Airtsp service has "
                                                     "not been initialised");
     }
-    assert (_airtspServiceContext != NULL);
+    assert (_airtspServiceContext != nullptr);
 
     // Retrieve the Airtsp service context and whether it owns the Stdair
     // service
@@ -384,11 +379,11 @@ namespace AIRTSP {
   void AIRTSP_Service::buildComplementaryLinks (stdair::BomRoot& ioBomRoot) {
  
     // Retrieve the Airtsp service context
-    if (_airtspServiceContext == NULL) {
+    if (_airtspServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The Airtsp service has "
                                                     "not been initialised");
     }
-    assert (_airtspServiceContext != NULL);
+    assert (_airtspServiceContext != nullptr);
 
     /**
      *  Airtsp has to build the network from the schedule.
@@ -403,11 +398,11 @@ namespace AIRTSP {
 			       const stdair::Date_T& iDepartureDate) const {
 
     // Retrieve the Airtsp service context
-    if (_airtspServiceContext == NULL) {
+    if (_airtspServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The Airtsp service "
                                                     "has not been initialised");
     }
-    assert (_airtspServiceContext != NULL);
+    assert (_airtspServiceContext != nullptr);
 
     // Retrieve the StdAir service object from the (Airtsp) service context
     AIRTSP_ServiceContext& lAIRTSP_ServiceContext =
@@ -425,11 +420,11 @@ namespace AIRTSP {
   std::string AIRTSP_Service::csvDisplay() const {
 
     // Retrieve the Airtsp service context
-    if (_airtspServiceContext == NULL) {
+    if (_airtspServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The Airtsp service has "
                                                     "not been initialised");
     }
-    assert (_airtspServiceContext != NULL);
+    assert (_airtspServiceContext != nullptr);
 
     // Retrieve the STDAIR service object from the (Airtsp) service context
     AIRTSP_ServiceContext& lAIRTSP_ServiceContext =
@@ -449,11 +444,11 @@ namespace AIRTSP {
               const stdair::Date_T& iDepartureDate) const {
 
     // Retrieve the Airtsp service context
-    if (_airtspServiceContext == NULL) {
+    if (_airtspServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The Airtsp service has "
                                                     "not been initialised");
     }
-    assert (_airtspServiceContext != NULL);
+    assert (_airtspServiceContext != nullptr);
 
     // Retrieve the STDAIR service object from the (Airtsp) service context
     AIRTSP_ServiceContext& lAIRTSP_ServiceContext =
@@ -470,11 +465,11 @@ namespace AIRTSP {
   void AIRTSP_Service::simulate() {
 
     // Retrieve the Airtsp service context
-    if (_airtspServiceContext == NULL) {
+    if (_airtspServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The Airtsp service has "
                                                     "not been initialised");
     }
-    assert (_airtspServiceContext != NULL);
+    assert (_airtspServiceContext != nullptr);
 
     // Retrieve the BOM tree root
     AIRTSP_ServiceContext& lAIRTSP_ServiceContext =
@@ -498,11 +493,11 @@ namespace AIRTSP {
   buildSegmentPathList (stdair::TravelSolutionList_T& ioTravelSolutionList,
 			const stdair::BookingRequestStruct& iBookingRequest) {
 
-    if (_airtspServiceContext == NULL) {
+    if (_airtspServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The Airtsp service has "
                                                     "not been initialised");
     }
-    assert (_airtspServiceContext != NULL);
+    assert (_airtspServiceContext != nullptr);
 
     // Retrieve the BOM tree root
     AIRTSP_ServiceContext& lAIRTSP_ServiceContext =

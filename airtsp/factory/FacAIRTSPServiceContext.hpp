@@ -28,10 +28,12 @@ namespace AIRTSP {
     static FacAIRTSPServiceContext& instance();
 
     /**
+     * Copy constructor (deleted to enforce the singleton pattern).
+     */
+    FacAIRTSPServiceContext (const FacAIRTSPServiceContext&) = delete;
+
+    /**
      * Destructor.
-     *
-     * The Destruction put the _instance to NULL in order to be clean
-     * for the next FacAIRTSPServiceContext::instance().
      */
     ~FacAIRTSPServiceContext();
 
@@ -52,12 +54,6 @@ namespace AIRTSP {
      * This constructor is protected in order to ensure the singleton pattern.
      */
     FacAIRTSPServiceContext() {}
-
-  private:
-    /**
-     * The unique instance.
-     */
-    static FacAIRTSPServiceContext* _instance;
 
   };
 }

@@ -17,19 +17,19 @@ namespace AIRTSP {
 
   // ////////////////////////////////////////////////////////////////////
   OriginDestinationSet::OriginDestinationSet()
-    : _key (stdair::DEFAULT_ORIGIN), _parent (NULL) {
+    : _key (stdair::DEFAULT_ORIGIN), _parent (nullptr) {
     assert (false);
   }
 
   // ////////////////////////////////////////////////////////////////////
   OriginDestinationSet::OriginDestinationSet (const OriginDestinationSet&)
-    : _key (stdair::DEFAULT_ORIGIN), _parent (NULL) {
+    : _key (stdair::DEFAULT_ORIGIN), _parent (nullptr) {
     assert (false);
   }
 
   // ////////////////////////////////////////////////////////////////////
   OriginDestinationSet::OriginDestinationSet (const Key_T& iKey)
-    : _key (iKey), _parent (NULL) {
+    : _key (iKey), _parent (nullptr) {
   }
 
   // ////////////////////////////////////////////////////////////////////

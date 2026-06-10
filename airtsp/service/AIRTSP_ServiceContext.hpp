@@ -97,10 +97,13 @@ namespace AIRTSP {
      */
     void init();
 
+  public:
     /**
      * Destructor.
      */
     ~AIRTSP_ServiceContext();
+
+  private:
 
     /**
      * Clear the context (specific BOM tree objects).

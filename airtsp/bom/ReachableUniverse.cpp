@@ -18,19 +18,19 @@ namespace AIRTSP {
 
   // ////////////////////////////////////////////////////////////////////
   ReachableUniverse::ReachableUniverse()
-    : _key (stdair::DEFAULT_ORIGIN), _parent (NULL) {
+    : _key (stdair::DEFAULT_ORIGIN), _parent (nullptr) {
     assert (false);
   }
 
   // ////////////////////////////////////////////////////////////////////
   ReachableUniverse::ReachableUniverse (const ReachableUniverse&)
-    : _key (stdair::DEFAULT_ORIGIN), _parent (NULL) {
+    : _key (stdair::DEFAULT_ORIGIN), _parent (nullptr) {
     assert (false);
   }
 
   // ////////////////////////////////////////////////////////////////////
   ReachableUniverse::ReachableUniverse (const Key_T& iKey)
-    : _key (iKey), _parent (NULL) {
+    : _key (iKey), _parent (nullptr) {
   }
 
   // ////////////////////////////////////////////////////////////////////

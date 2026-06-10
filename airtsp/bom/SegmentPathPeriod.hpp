@@ -108,14 +108,14 @@ namespace AIRTSP {
     /**
      * Get the last SegmentPeriod object of the list.
      *
-     * Return a NULL pointer if the list is empty.
+     * Return a nullptr pointer if the list is empty.
      */
     stdair::SegmentPeriod* getLastSegmentPeriod() const;
 
     /**
      * Get the first SegmentPeriod object of the list.
      *
-     * Return a NULL pointer if the list is empty.
+     * Return a nullptr pointer if the list is empty.
      */
     stdair::SegmentPeriod* getFirstSegmentPeriod() const;
 
