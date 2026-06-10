@@ -68,7 +68,7 @@ namespace AIRTSP {
          itReachableUniverse != lReachableUniverseList.end();
          ++itReachableUniverse) {
       ReachableUniverse* lReachableUniverse_ptr = *itReachableUniverse;
-      assert (lReachableUniverse_ptr != NULL);
+      assert (lReachableUniverse_ptr != nullptr);
 
       // Display the reachable universe
       csvDisplay (oStream, *lReachableUniverse_ptr);

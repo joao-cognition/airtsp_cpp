@@ -34,7 +34,7 @@ namespace AIRTSP {
     // for the given key (airline code)
     stdair::Inventory* lInventory_ptr = stdair::BomManager::
       getObjectPtr<stdair::Inventory> (ioBomRoot, lAirlineCode);
-    if (lInventory_ptr == NULL) {
+    if (lInventory_ptr == nullptr) {
       stdair::InventoryKey lKey (lAirlineCode);
 
       lInventory_ptr =
@@ -52,7 +52,7 @@ namespace AIRTSP {
       // Link the airline feature object with the top of the BOM tree
       stdair::FacBomManager::addToListAndMap (ioBomRoot, lAirlineFeature);
     }
-    assert (lInventory_ptr != NULL);
+    assert (lInventory_ptr != nullptr);
 
     // Create the flight-period key.
     const stdair::PeriodStruct lPeriod (iFlightPeriodStruct._dateRange,
@@ -64,10 +64,10 @@ namespace AIRTSP {
     stdair::FlightPeriod* lFlightPeriod_ptr = stdair::BomManager::
       getObjectPtr<stdair::FlightPeriod> (*lInventory_ptr, 
                                           lFlightPeriodKey.toString());
-    if (lFlightPeriod_ptr != NULL) {
+    if (lFlightPeriod_ptr != nullptr) {
       throw stdair::ObjectCreationgDuplicationException ("");
     }
-    assert (lFlightPeriod_ptr == NULL);
+    assert (lFlightPeriod_ptr == nullptr);
 
     // Instantiate a flight-period object with the given key.
     lFlightPeriod_ptr = &stdair::FacBom<stdair::FlightPeriod>::

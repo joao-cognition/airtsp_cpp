@@ -31,7 +31,7 @@ namespace AIRTSP {
     for (stdair::InventoryList_T::const_iterator itInv = lInventoryList.begin();
          itInv != lInventoryList.end(); ++itInv) {
       const stdair::Inventory* lCurrentInventory_ptr = *itInv;
-      assert (lCurrentInventory_ptr != NULL);
+      assert (lCurrentInventory_ptr != nullptr);
 
       //
       createSinglePaths (*lCurrentInventory_ptr);
@@ -55,7 +55,7 @@ namespace AIRTSP {
            lFlightPeriodList.begin();
          itFlightPeriod != lFlightPeriodList.end(); ++itFlightPeriod) {
       const stdair::FlightPeriod* lCurrentFlightPeriod_ptr = *itFlightPeriod;
-      assert (lCurrentFlightPeriod_ptr != NULL);
+      assert (lCurrentFlightPeriod_ptr != nullptr);
 
       //
       createSinglePaths (*lCurrentFlightPeriod_ptr);
@@ -72,7 +72,7 @@ namespace AIRTSP {
            lSegmentPeriodList.begin();
          itSegmentPeriod != lSegmentPeriodList.end(); ++itSegmentPeriod) {
       stdair::SegmentPeriod* lCurrentSegmentPeriod_ptr = *itSegmentPeriod;
-      assert (lCurrentSegmentPeriod_ptr != NULL);
+      assert (lCurrentSegmentPeriod_ptr != nullptr);
 
       //
       createSinglePath (*lCurrentSegmentPeriod_ptr);
@@ -96,14 +96,14 @@ namespace AIRTSP {
     // to the origin. If it does not exist, then create one.
     ReachableUniverse* lReachableUniverse_ptr =
       stdair::BomManager::getObjectPtr<ReachableUniverse> (lBomRoot, lOrigin);
-    if (lReachableUniverse_ptr == NULL) {
+    if (lReachableUniverse_ptr == nullptr) {
       ReachableUniverseKey lKey (lOrigin);
       lReachableUniverse_ptr =
         &stdair::FacBom<ReachableUniverse>::instance().create (lKey);
       stdair::FacBomManager::addToListAndMap (lBomRoot, *lReachableUniverse_ptr);
       stdair::FacBomManager::linkWithParent (lBomRoot, *lReachableUniverse_ptr);
     }
-    assert (lReachableUniverse_ptr != NULL);
+    assert (lReachableUniverse_ptr != nullptr);
 
     //
     createSinglePath (*lReachableUniverse_ptr, ioSegmentPeriod);
@@ -121,7 +121,7 @@ namespace AIRTSP {
     OriginDestinationSet* lOriginDestinationSet_ptr =
       stdair::BomManager::getObjectPtr<OriginDestinationSet>(ioReachableUniverse,
                                                              lDestination);
-    if (lOriginDestinationSet_ptr == NULL) {
+    if (lOriginDestinationSet_ptr == nullptr) {
       OriginDestinationSetKey lKey (lDestination);
 
       lOriginDestinationSet_ptr =
@@ -131,7 +131,7 @@ namespace AIRTSP {
       stdair::FacBomManager::linkWithParent (ioReachableUniverse,
                                              *lOriginDestinationSet_ptr);
     }
-    assert (lOriginDestinationSet_ptr != NULL);
+    assert (lOriginDestinationSet_ptr != nullptr);
     
     // Create a segment path period and add it to the corresponding
     // origin-destination set and reachable-universe.
@@ -229,7 +229,7 @@ namespace AIRTSP {
          itReachableUniverse != lReachableUniverseList.end();
          ++itReachableUniverse) {
       ReachableUniverse* lReachableUniverse_ptr = *itReachableUniverse;
-      assert (lReachableUniverse_ptr != NULL);
+      assert (lReachableUniverse_ptr != nullptr);
 
       //
       buildSegmentPathNetwork (*lReachableUniverse_ptr, lNbOfSegments);
@@ -292,7 +292,7 @@ namespace AIRTSP {
          ++itSegmentPathPeriodList) {
       const SegmentPathPeriod* lSegmentPathPeriod_im1_ptr = 
         *itSegmentPathPeriodList;
-      assert (lSegmentPathPeriod_im1_ptr != NULL);
+      assert (lSegmentPathPeriod_im1_ptr != nullptr);
 
       // Get the reachable-universe departing from the destination of
       // the current segment path period.
@@ -309,10 +309,10 @@ namespace AIRTSP {
       // an end point (no other SegmentDate is starting from there).
       // Hence, there is nothing else to do for now for that (final)
       // destination, and we can process the next (i-1)-segment path period.
-      if (lReachableUniverseFromDestination_im1_ptr == NULL) {
+      if (lReachableUniverseFromDestination_im1_ptr == nullptr) {
         continue;
       }
-      assert (lReachableUniverseFromDestination_im1_ptr != NULL);
+      assert (lReachableUniverseFromDestination_im1_ptr != nullptr);
         
       // Retrieve the single-segment segment path period list,
       // so as to make a i-length SegmentPathPeriod.
@@ -337,7 +337,7 @@ namespace AIRTSP {
            ++itSegmentPathPeriodFromDestination_im1) {
         const SegmentPathPeriod* lSingleSegmentPathPeriodFromDestination_im1_ptr=
           *itSegmentPathPeriodFromDestination_im1;
-        assert (lSingleSegmentPathPeriodFromDestination_im1_ptr != NULL);
+        assert (lSingleSegmentPathPeriodFromDestination_im1_ptr != nullptr);
 
         // Check if the (i-1)-length segment path period can be fused with the
         // single segment segment path period in order to create an i-length
@@ -368,7 +368,7 @@ namespace AIRTSP {
         // Get the parameters of the last segment
 	stdair::SegmentPeriod* lSegmentPeriod_1_ptr =
           lSingleSegmentPathPeriodFromDestination_im1_ptr->getFirstSegmentPeriod();
-        assert (lSegmentPeriod_1_ptr != NULL);
+        assert (lSegmentPeriod_1_ptr != nullptr);
           
         // Calculate the number of airlines flown by the i-length
         // segment path period
@@ -387,7 +387,7 @@ namespace AIRTSP {
         // Create the new segment path and add it to the dedicated lists.
         OriginDestinationSet* lOriginDestinationSet_ptr = stdair::BomManager::
           getObjectPtr<OriginDestinationSet>(ioReachableUniverse,lDestination_i);
-        if (lOriginDestinationSet_ptr == NULL) {
+        if (lOriginDestinationSet_ptr == nullptr) {
           OriginDestinationSetKey lKey (lDestination_i);
           lOriginDestinationSet_ptr = 
             &stdair::FacBom<OriginDestinationSet>::instance().create (lKey);
@@ -396,7 +396,7 @@ namespace AIRTSP {
           stdair::FacBomManager::linkWithParent (ioReachableUniverse,
                                                  *lOriginDestinationSet_ptr);
         }
-        assert (lOriginDestinationSet_ptr != NULL);
+        assert (lOriginDestinationSet_ptr != nullptr);
         
         
         SegmentPathPeriod& lSegmentPathPeriod_i = stdair::

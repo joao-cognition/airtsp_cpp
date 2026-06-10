@@ -29,19 +29,19 @@ namespace AIRTSP {
              stdair::NULL_BOOST_TIME_DURATION, stdair::NULL_BOOST_TIME_DURATION,
              DateOffsetList_T(),
              stdair::DEFAULT_NBOFAIRLINES),
-       _parent (NULL) {
+       _parent (nullptr) {
     assert (false);
   }
 
   // ////////////////////////////////////////////////////////////////////
   SegmentPathPeriod::SegmentPathPeriod (const SegmentPathPeriod& iSPP)
-    :  _key (iSPP._key), _parent (NULL) {
+    :  _key (iSPP._key), _parent (nullptr) {
     assert (false);
   }
   
   // ////////////////////////////////////////////////////////////////////
   SegmentPathPeriod::SegmentPathPeriod (const Key_T& iKey)
-    :  _key (iKey), _parent (NULL) {
+    :  _key (iKey), _parent (nullptr) {
   }
   
   // ////////////////////////////////////////////////////////////////////
@@ -96,11 +96,11 @@ namespace AIRTSP {
       lSegmentPeriodList.rbegin();
 
     if (itLastSegment == lSegmentPeriodList.rend()) {
-      return NULL;
+      return nullptr;
     }
     
     stdair::SegmentPeriod* oSegment_ptr = *itLastSegment;
-    assert (oSegment_ptr != NULL);
+    assert (oSegment_ptr != nullptr);
 
     return oSegment_ptr;
   }
@@ -114,11 +114,11 @@ namespace AIRTSP {
       lSegmentPeriodList.begin();
 
     if (itFirstSegment == lSegmentPeriodList.end()) {
-      return NULL;
+      return nullptr;
     }
     
     stdair::SegmentPeriod* oSegment_ptr = *itFirstSegment;
-    assert (oSegment_ptr != NULL);
+    assert (oSegment_ptr != nullptr);
 
     return oSegment_ptr;
   }
@@ -126,7 +126,7 @@ namespace AIRTSP {
   // ////////////////////////////////////////////////////////////////////
   const stdair::AirportCode_T& SegmentPathPeriod::getDestination () const {
     const stdair::SegmentPeriod* lLastSegment_ptr = getLastSegmentPeriod();
-    assert (lLastSegment_ptr != NULL);
+    assert (lLastSegment_ptr != nullptr);
     return lLastSegment_ptr->getOffPoint();
   }  
 
@@ -141,7 +141,7 @@ namespace AIRTSP {
            lSegmentPeriodList.begin();
          itSegmentPeriod != lSegmentPeriodList.end(); ++itSegmentPeriod) {
       const stdair::SegmentPeriod* lSegmentPeriod_ptr = *itSegmentPeriod;
-      assert (lSegmentPeriod_ptr != NULL);
+      assert (lSegmentPeriod_ptr != nullptr);
 
       const stdair::FlightPeriod& lFlightPeriod =
         stdair::BomManager::getParent<stdair::FlightPeriod>(*lSegmentPeriod_ptr);
@@ -166,14 +166,14 @@ namespace AIRTSP {
     // Retrieve the (only) segment period of the single segment path.
     const stdair::SegmentPeriod* lNextSegmentPeriod_ptr =
       iSingleSegmentPath.getFirstSegmentPeriod();
-    assert (lNextSegmentPeriod_ptr != NULL);
+    assert (lNextSegmentPeriod_ptr != nullptr);
 
     // Retrive the last segment period of the current segment path and check
     // if the combination of the last segment and the next segment that we
     // want to add to the current segment path will create a new segment
     // (i.e., the two segment period belongs to the same flight number).
     const stdair::SegmentPeriod* lLastSegmentPeriod_ptr = getLastSegmentPeriod ();
-    assert (lLastSegmentPeriod_ptr != NULL);
+    assert (lLastSegmentPeriod_ptr != nullptr);
     const stdair::FlightPeriod& lLastFlightPeriod = stdair::BomManager::
       getParent<stdair::FlightPeriod> (*lLastSegmentPeriod_ptr);
     const stdair::Inventory& lLastInventory =
@@ -293,7 +293,7 @@ namespace AIRTSP {
            lSegmentPeriodList.begin();
          itSegment != lSegmentPeriodList.end(); ++itSegment) {
       const stdair::SegmentPeriod* lCurrentSegment_ptr = *itSegment;
-      assert (lCurrentSegment_ptr != NULL);
+      assert (lCurrentSegment_ptr != nullptr);
       const stdair::AirlineCode_T& lCurrentBoardingPoint =
         lCurrentSegment_ptr->getBoardingPoint();
       if (lCurrentBoardingPoint == iDestination) {

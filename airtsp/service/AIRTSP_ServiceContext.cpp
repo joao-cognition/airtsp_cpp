@@ -29,7 +29,7 @@ namespace AIRTSP {
 
   // ////////////////////////////////////////////////////////////////////
   stdair::STDAIR_Service& AIRTSP_ServiceContext::getSTDAIR_Service() const {
-    assert (_stdairService != NULL);
+    assert (_stdairService != nullptr);
     return *_stdairService;
   }
 

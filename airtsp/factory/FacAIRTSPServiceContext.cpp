@@ -3,6 +3,7 @@
 // //////////////////////////////////////////////////////////////////////
 // STL
 #include <cassert>
+#include <memory>
 // StdAir
 #include <stdair/service/FacSupervisor.hpp>
 // AirTSP
@@ -11,36 +12,29 @@
 
 namespace AIRTSP {
 
-  FacAIRTSPServiceContext* FacAIRTSPServiceContext::_instance = NULL;
-
   // //////////////////////////////////////////////////////////////////////
   FacAIRTSPServiceContext::~FacAIRTSPServiceContext() {
-    _instance = NULL;
   }
 
   // //////////////////////////////////////////////////////////////////////
   FacAIRTSPServiceContext& FacAIRTSPServiceContext::instance () {
-
-    if (_instance == NULL) {
-      _instance = new FacAIRTSPServiceContext();
-      assert (_instance != NULL);
-      
-      stdair::FacSupervisor::instance().registerServiceFactory (_instance);
-    }
-    return *_instance;
+    static FacAIRTSPServiceContext inst;
+    static bool lRegistered =
+      (stdair::FacSupervisor::instance().registerServiceFactory (&inst), true);
+    (void) lRegistered;
+    return inst;
   }
 
   // //////////////////////////////////////////////////////////////////////
   AIRTSP_ServiceContext& FacAIRTSPServiceContext::create () {
-    AIRTSP_ServiceContext* aServiceContext_ptr = NULL;
+    std::unique_ptr<AIRTSP_ServiceContext> aServiceContext_ptr (
+      new AIRTSP_ServiceContext());
+    AIRTSP_ServiceContext& lServiceContext = *aServiceContext_ptr;
 
-    aServiceContext_ptr = new AIRTSP_ServiceContext();
-    assert (aServiceContext_ptr != NULL);
+    // The new object is added to the service pool
+    _pool.push_back (std::move (aServiceContext_ptr));
 
-    // The new object is added to the Bom pool
-    _pool.push_back (aServiceContext_ptr);
-
-    return *aServiceContext_ptr;
+    return lServiceContext;
   }
 
 }

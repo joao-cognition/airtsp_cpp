@@ -34,7 +34,7 @@ namespace AIRTSP {
     const stdair::AirportCode_T& lOrigin = iBookingRequest.getOrigin ();
     const ReachableUniverse* lReachableUniverse_ptr =
       stdair::BomManager::getObjectPtr<ReachableUniverse> (iBomRoot, lOrigin);
-    if (lReachableUniverse_ptr != NULL) {
+    if (lReachableUniverse_ptr != nullptr) {
       buildSegmentPathList (ioTravelSolutionList, *lReachableUniverse_ptr,
                             iBookingRequest);
     }
@@ -51,7 +51,7 @@ namespace AIRTSP {
     const OriginDestinationSet* lOriginDestinationSet_ptr =
       stdair::BomManager::getObjectPtr<OriginDestinationSet> (iReachableUniverse,
                                                               lDestination);
-    if (lOriginDestinationSet_ptr != NULL) {
+    if (lOriginDestinationSet_ptr != nullptr) {
       buildSegmentPathList (ioTravelSolutionList, *lOriginDestinationSet_ptr,
                             iBookingRequest);
     }
@@ -74,7 +74,7 @@ namespace AIRTSP {
            lSegmentPathPeriodList.begin ();
          itSegmentPath != lSegmentPathPeriodList.end (); ++itSegmentPath) {
       const SegmentPathPeriod* lCurrentSegmentPath_ptr = *itSegmentPath;
-      assert (lCurrentSegmentPath_ptr != NULL);
+      assert (lCurrentSegmentPath_ptr != nullptr);
       if (lCurrentSegmentPath_ptr->isDepartureDateValid(lPreferedDepartureDate)){
         const stdair::DateTime_T lRequestDateTime =
           iBookingRequest.getRequestDateTime();
@@ -115,7 +115,7 @@ namespace AIRTSP {
            lSegmentPeriodList.begin();
          itSegment != lSegmentPeriodList.end(); ++itSegment) {
       const stdair::SegmentPeriod* lSegmentPeriod_ptr = *itSegment;
-      assert (lSegmentPeriod_ptr != NULL);
+      assert (lSegmentPeriod_ptr != nullptr);
       const stdair::DateOffset_T& lBoardingDateOffset = *itOffset;
 
       // Find the corresponding segment-date within the segment period.

@@ -4,6 +4,8 @@
 // //////////////////////////////////////////////////////////////////////
 // Import section
 // //////////////////////////////////////////////////////////////////////
+// STL
+#include <memory>
 // StdAir
 #include <stdair/stdair_basic_types.hpp>
 #include <stdair/stdair_service_types.hpp>
@@ -198,9 +200,9 @@ namespace AIRTSP {
     AIRTSP_Service();
 
     /**
-     * Default copy constructor. It should not be used.
+     * Copy constructor (deleted). It should not be used.
      */
-    AIRTSP_Service (const AIRTSP_Service&);
+    AIRTSP_Service (const AIRTSP_Service&) = delete;
 
     /**
      * Initialise the STDAIR service (including the log service).
@@ -260,7 +262,7 @@ namespace AIRTSP {
     /**
      * Airtsp context.
      */
-    AIRTSP_ServiceContext* _airtspServiceContext;
+    std::unique_ptr<AIRTSP_ServiceContext> _airtspServiceContext;
   };
 }
 #endif // __AIRTSP_SVC_AIRTSP_SERVICE_HPP
